@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sunil Kumar Medatwal – Manufacturing Professional</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* ─── VARIABLES ─────────────────────────────────────── */
+  :root {
+    --mint:    #3EB489;
+    --mint-d:  #2d9470;
+    --mint-l:  #a8e6cf;
+    --dark:    #2E2E2E;
+    --darker:  #1a1a1a;
+    --mid:     #555;
+    --light:   #F5F5F5;
+    --white:   #FFFFFF;
+    --border:  rgba(62,180,137,.18);
+    --shadow:  0 8px 40px rgba(0,0,0,.10);
+    --shadow-hover: 0 20px 60px rgba(62,180,137,.18);
+    --r: 14px;
+    --ff-head: 'Bebas Neue', sans-serif;
+    --ff-body: 'DM Sans', sans-serif;
+    --ff-mono: 'DM Mono', monospace;
+  }
+
+  /* ─── RESET ─────────────────────────────────────────── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; font-size: 16px; }
+  body { font-family: var(--ff-body); background: var(--light); color: var(--dark); overflow-x: hidden; }
+  a { text-decoration: none; color: inherit; }
+  img { display: block; max-width: 100%; }
+
+  /* ─── SCROLLBAR ──────────────────────────────────────── */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--dark); }
+  ::-webkit-scrollbar-thumb { background: var(--mint); border-radius: 3px; }
+
+  /* ─── ANIMATIONS ─────────────────────────────────────── */
+  @keyframes gradientShift {
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+  @keyframes slideRight {
+    from { width: 0; }
+    to   { width: var(--pct); }
+  }
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(62,180,137,.4); }
+    50%       { box-shadow: 0 0 0 12px rgba(62,180,137,0); }
+  }
+  @keyframes ticker {
+    0%   { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50%       { transform: translateY(-10px); }
+  }
+  @keyframes shimmer {
+    0%   { background-position: -200% center; }
+    100% { background-position:  200% center; }
+  }
+  @keyframes borderGlow {
+    0%, 100% { border-color: var(--mint); }
+    50%       { border-color: var(--mint-l); }
+  }
+
+  /* ─── SCROLL-TRIGGERED FADE ──────────────────────────── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: opacity .8s ease, transform .8s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ─── NAV ────────────────────────────────────────────── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5%;
+    height: 68px;
+    background: rgba(26,26,26,.92);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(62,180,137,.15);
+    animation: fadeIn .6s ease both;
+  }
+  .nav-logo {
+    font-family: var(--ff-head);
+    font-size: 1.7rem;
+    letter-spacing: 2px;
+    color: var(--mint);
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-size: .82rem;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,.7);
+    position: relative;
+    transition: color .3s;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute; bottom: -4px; left: 0;
+    width: 0; height: 2px;
+    background: var(--mint);
+    transition: width .3s;
+  }
+  .nav-links a:hover { color: var(--mint); }
+  .nav-links a:hover::after { width: 100%; }
+
+  /* ─── TICKER ─────────────────────────────────────────── */
+  .ticker-wrap {
+    position: fixed; top: 68px; left: 0; right: 0; z-index: 99;
+    background: var(--mint);
+    height: 32px; overflow: hidden;
+  }
+  .ticker-track {
+    display: flex; align-items: center;
+    height: 100%;
+    white-space: nowrap;
+    animation: ticker 28s linear infinite;
+  }
+  .ticker-item {
+    font-family: var(--ff-mono);
+    font-size: .72rem;
+    font-weight: 500;
+    color: var(--darker);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 0 2.5rem;
+  }
+  .ticker-sep { color: var(--darker); opacity: .4; }
+
+  /* ─── HERO ───────────────────────────────────────────── */
+  #hero {
+    min-height: 100vh;
+    padding-top: 100px;
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column; text-align: center;
+    background: linear-gradient(135deg, #1a1a1a 0%, #2e2e2e 30%, #1d3a2f 65%, #1a1a1a 100%);
+    background-size: 400% 400%;
+    animation: gradientShift 12s ease infinite;
+    position: relative; overflow: hidden;
+  }
+  /* decorative grid lines */
+  #hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(62,180,137,.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(62,180,137,.06) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  /* large ghost text */
+  #hero::after {
+    content: '25+';
+    position: absolute; right: -2rem; bottom: -3rem;
+    font-family: var(--ff-head);
+    font-size: 28vw;
+    color: rgba(62,180,137,.04);
+    line-height: 1; pointer-events: none;
+    user-select: none;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: .5rem;
+    background: rgba(62,180,137,.15);
+    border: 1px solid var(--mint);
+    border-radius: 50px;
+    padding: .4rem 1.2rem;
+    font-family: var(--ff-mono);
+    font-size: .72rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--mint);
+    margin-bottom: 1.8rem;
+    animation: fadeUp .8s .2s ease both, pulse 3s 1s infinite;
+  }
+  .hero-badge .dot {
+    width: 8px; height: 8px;
+    background: var(--mint);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+  .hero-name {
+    font-family: var(--ff-head);
+    font-size: clamp(3.5rem, 9vw, 9rem);
+    line-height: .9;
+    letter-spacing: 4px;
+    color: var(--white);
+    animation: fadeUp .8s .4s ease both;
+    position: relative; z-index: 1;
+  }
+  .hero-name span {
+    background: linear-gradient(90deg, var(--mint) 0%, var(--mint-l) 50%, var(--mint) 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: shimmer 4s linear infinite;
+  }
+  .hero-title {
+    font-size: clamp(1rem, 2.5vw, 1.35rem);
+    font-weight: 300;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,.65);
+    margin: 1.2rem 0 .8rem;
+    animation: fadeUp .8s .6s ease both;
+  }
+  .hero-tagline {
+    font-size: clamp(.9rem, 1.8vw, 1.1rem);
+    color: var(--mint);
+    font-weight: 500;
+    animation: fadeUp .8s .8s ease both;
+    margin-bottom: 2.8rem;
+  }
+  .hero-cta {
+    display: inline-flex; align-items: center; gap: .7rem;
+    background: var(--mint);
+    color: var(--darker);
+    font-weight: 600;
+    font-size: .9rem;
+    letter-spacing: 1px;
+    padding: .9rem 2.4rem;
+    border-radius: 50px;
+    animation: fadeUp .8s 1s ease both;
+    transition: background .3s, transform .3s, box-shadow .3s;
+    position: relative; z-index: 1;
+  }
+  .hero-cta:hover {
+    background: var(--mint-d);
+    transform: translateY(-3px);
+    box-shadow: 0 12px 32px rgba(62,180,137,.45);
+  }
+  .hero-cta svg { transition: transform .3s; }
+  .hero-cta:hover svg { transform: translateX(5px); }
+  .hero-stats {
+    display: flex; gap: 3rem; margin-top: 4rem;
+    animation: fadeUp .8s 1.2s ease both;
+    position: relative; z-index: 1;
+  }
+  .hero-stat { text-align: center; }
+  .hero-stat-num {
+    font-family: var(--ff-head);
+    font-size: 2.8rem;
+    color: var(--mint);
+    line-height: 1;
+  }
+  .hero-stat-label {
+    font-size: .72rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,.45);
+    margin-top: .3rem;
+  }
+  .hero-scroll {
+    position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: .5rem;
+    animation: fadeIn 1s 1.5s ease both, float 2s 2.5s ease-in-out infinite;
+  }
+  .hero-scroll span {
+    font-family: var(--ff-mono);
+    font-size: .65rem;
+    letter-spacing: 2px;
+    color: rgba(255,255,255,.3);
+    text-transform: uppercase;
+  }
+  .scroll-line {
+    width: 1px; height: 50px;
+    background: linear-gradient(to bottom, var(--mint), transparent);
+  }
+
+  /* ─── SECTION SHARED ─────────────────────────────────── */
+  section { padding: 6rem 5%; }
+  .section-label {
+    display: inline-block;
+    font-family: var(--ff-mono);
+    font-size: .7rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--mint);
+    padding: .35rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 50px;
+    background: rgba(62,180,137,.06);
+    margin-bottom: 1rem;
+  }
+  .section-title {
+    font-family: var(--ff-head);
+    font-size: clamp(2.6rem, 5vw, 4.5rem);
+    letter-spacing: 2px;
+    line-height: 1;
+    color: var(--dark);
+    margin-bottom: .5rem;
+  }
+  .section-title span { color: var(--mint); }
+  .section-divider {
+    width: 60px; height: 3px;
+    background: linear-gradient(90deg, var(--mint), transparent);
+    border-radius: 2px;
+    margin-bottom: 3rem;
+  }
+
+  /* ─── ABOUT ──────────────────────────────────────────── */
+  #about { background: var(--white); }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.6fr;
+    gap: 5rem;
+    align-items: center;
+    max-width: 1100px; margin: 0 auto;
+  }
+  .about-visual {
+    position: relative;
+  }
+  .about-card-visual {
+    background: linear-gradient(135deg, var(--dark) 0%, #1d3a2f 100%);
+    border-radius: var(--r);
+    padding: 3rem 2.5rem;
+    text-align: center;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    animation: float 4s ease-in-out infinite;
+  }
+  .initials-circle {
+    width: 110px; height: 110px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--mint), var(--mint-d));
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 1.5rem;
+    font-family: var(--ff-head);
+    font-size: 2.8rem;
+    color: var(--white);
+    letter-spacing: 3px;
+    box-shadow: 0 0 0 6px rgba(62,180,137,.2);
+    animation: pulse 3s infinite;
+  }
+  .about-name-card {
+    font-family: var(--ff-head);
+    font-size: 1.6rem;
+    letter-spacing: 2px;
+    color: var(--white);
+    margin-bottom: .4rem;
+  }
+  .about-role-card {
+    font-size: .82rem;
+    color: var(--mint);
+    letter-spacing: 1px;
+    font-weight: 500;
+    margin-bottom: 1.8rem;
+  }
+  .about-pill-row { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; }
+  .about-pill {
+    background: rgba(62,180,137,.12);
+    border: 1px solid rgba(62,180,137,.25);
+    border-radius: 50px;
+    padding: .3rem .9rem;
+    font-size: .72rem;
+    font-weight: 500;
+    color: var(--mint);
+    letter-spacing: .5px;
+  }
+  .about-text p {
+    font-size: 1.05rem;
+    line-height: 1.85;
+    color: var(--mid);
+    margin-bottom: 1.2rem;
+  }
+  .about-text p strong { color: var(--dark); }
+  .about-highlight {
+    background: linear-gradient(135deg, rgba(62,180,137,.08), rgba(62,180,137,.03));
+    border-left: 3px solid var(--mint);
+    border-radius: 0 var(--r) var(--r) 0;
+    padding: 1.2rem 1.5rem;
+    font-style: italic;
+    color: var(--dark);
+    font-size: 1rem;
+    line-height: 1.7;
+    margin-top: 1.5rem;
+  }
+
+  /* ─── EXPERIENCE ─────────────────────────────────────── */
+  #experience { background: var(--light); }
+  .exp-container { max-width: 1000px; margin: 0 auto; }
+  .exp-timeline { position: relative; }
+  .exp-timeline::before {
+    content: '';
+    position: absolute; left: 22px; top: 0; bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--mint), transparent);
+  }
+  .exp-card {
+    display: grid;
+    grid-template-columns: 46px 1fr;
+    gap: 0 2rem;
+    margin-bottom: 2.5rem;
+    position: relative;
+  }
+  .exp-dot-col {
+    display: flex; flex-direction: column; align-items: center;
+    position: relative; z-index: 1;
+  }
+  .exp-dot {
+    width: 46px; height: 46px;
+    border-radius: 50%;
+    background: var(--dark);
+    border: 2px solid var(--mint);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    transition: background .3s, transform .3s;
+  }
+  .exp-dot svg { color: var(--mint); }
+  .exp-body {
+    background: var(--white);
+    border-radius: var(--r);
+    padding: 1.8rem 2rem;
+    box-shadow: var(--shadow);
+    border: 1px solid transparent;
+    transition: border-color .3s, box-shadow .3s, transform .3s;
+    cursor: default;
+    margin-bottom: 0;
+  }
+  .exp-body:hover {
+    border-color: var(--mint);
+    box-shadow: var(--shadow-hover);
+    transform: translateX(6px);
+  }
+  .exp-body:hover ~ .exp-dot-col .exp-dot,
+  .exp-card:hover .exp-dot {
+    background: var(--mint);
+    transform: scale(1.15);
+  }
+  .exp-header { display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: .5rem; margin-bottom: .6rem; }
+  .exp-role {
+    font-family: var(--ff-head);
+    font-size: 1.5rem;
+    letter-spacing: 1.5px;
+    color: var(--dark);
+    line-height: 1.1;
+  }
+  .exp-period {
+    font-family: var(--ff-mono);
+    font-size: .72rem;
+    color: var(--mint);
+    background: rgba(62,180,137,.1);
+    border: 1px solid rgba(62,180,137,.25);
+    padding: .3rem .85rem;
+    border-radius: 50px;
+    white-space: nowrap;
+    margin-top: .2rem;
+  }
+  .exp-company {
+    font-size: .85rem;
+    font-weight: 600;
+    color: var(--mint);
+    letter-spacing: .5px;
+    margin-bottom: .8rem;
+  }
+  .exp-desc {
+    font-size: .92rem;
+    line-height: 1.75;
+    color: var(--mid);
+  }
+
+  /* ─── SKILLS ─────────────────────────────────────────── */
+  #skills { background: var(--dark); }
+  #skills .section-title { color: var(--white); }
+  #skills .section-label { color: var(--mint); }
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+    gap: 1.8rem;
+    max-width: 1050px; margin: 0 auto;
+  }
+  .skill-card {
+    background: rgba(255,255,255,.04);
+    border: 1px solid rgba(62,180,137,.12);
+    border-radius: var(--r);
+    padding: 1.5rem 1.8rem;
+    transition: background .3s, border-color .3s, transform .3s;
+  }
+  .skill-card:hover {
+    background: rgba(62,180,137,.07);
+    border-color: var(--mint);
+    transform: translateY(-4px);
+  }
+  .skill-top {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 1rem;
+  }
+  .skill-name {
+    font-weight: 600;
+    font-size: .95rem;
+    color: var(--white);
+    letter-spacing: .5px;
+  }
+  .skill-pct {
+    font-family: var(--ff-mono);
+    font-size: .78rem;
+    color: var(--mint);
+    font-weight: 500;
+  }
+  .skill-bar-bg {
+    height: 6px;
+    background: rgba(255,255,255,.08);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .skill-bar-fill {
+    height: 100%;
+    border-radius: 3px;
+    background: linear-gradient(90deg, var(--mint-d), var(--mint), var(--mint-l));
+    --pct: 95%;
+    width: 0;
+    animation: slideRight 1.4s cubic-bezier(.4,0,.2,1) forwards;
+    animation-play-state: paused;
+  }
+  .skill-bar-fill.animate {
+    animation-play-state: running;
+  }
+
+  /* ─── EDUCATION ──────────────────────────────────────── */
+  #education { background: var(--white); }
+  .edu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 1.8rem;
+    max-width: 1000px; margin: 0 auto;
+  }
+  .edu-card {
+    background: var(--light);
+    border: 1px solid rgba(62,180,137,.12);
+    border-radius: var(--r);
+    padding: 2rem;
+    text-align: center;
+    transition: box-shadow .3s, transform .3s, border-color .3s;
+    position: relative; overflow: hidden;
+  }
+  .edu-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--mint), var(--mint-l));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .4s ease;
+  }
+  .edu-card:hover { box-shadow: var(--shadow-hover); transform: translateY(-6px); border-color: var(--mint); }
+  .edu-card:hover::before { transform: scaleX(1); }
+  .edu-icon {
+    width: 60px; height: 60px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--mint), var(--mint-d));
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 1.2rem;
+    font-size: 1.6rem;
+    box-shadow: 0 4px 20px rgba(62,180,137,.3);
+  }
+  .edu-degree {
+    font-family: var(--ff-head);
+    font-size: 1.5rem;
+    letter-spacing: 1px;
+    color: var(--dark);
+    margin-bottom: .4rem;
+  }
+  .edu-detail { font-size: .88rem; color: var(--mid); line-height: 1.6; }
+
+  /* ─── CONTACT ────────────────────────────────────────── */
+  #contact {
+    background: linear-gradient(135deg, #1a1a1a 0%, #1d3a2f 50%, #1a1a1a 100%);
+    text-align: center;
+    position: relative; overflow: hidden;
+  }
+  #contact::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(62,180,137,.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(62,180,137,.05) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  #contact .section-title { color: var(--white); }
+  .contact-card {
+    max-width: 650px; margin: 0 auto;
+    background: rgba(255,255,255,.04);
+    border: 1px solid rgba(62,180,137,.2);
+    border-radius: calc(var(--r)*2);
+    padding: 3.5rem;
+    position: relative; z-index: 1;
+    backdrop-filter: blur(10px);
+  }
+  .contact-info-row {
+    display: flex; flex-direction: column; gap: 1.4rem;
+    margin-bottom: 2.5rem;
+  }
+  .contact-item {
+    display: flex; align-items: center; gap: 1rem;
+    background: rgba(62,180,137,.07);
+    border: 1px solid rgba(62,180,137,.15);
+    border-radius: var(--r);
+    padding: 1rem 1.5rem;
+    transition: background .3s, border-color .3s, transform .3s;
+    text-align: left;
+  }
+  .contact-item:hover {
+    background: rgba(62,180,137,.14);
+    border-color: var(--mint);
+    transform: translateX(6px);
+  }
+  .contact-icon {
+    width: 42px; height: 42px; flex-shrink: 0;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--mint), var(--mint-d));
+    display: flex; align-items: center; justify-content: center;
+    color: var(--white);
+  }
+  .contact-text-label {
+    font-size: .7rem;
+    font-family: var(--ff-mono);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,.4);
+    margin-bottom: .15rem;
+  }
+  .contact-text-val {
+    font-size: .95rem;
+    color: var(--white);
+    font-weight: 500;
+  }
+  .contact-available {
+    display: inline-flex; align-items: center; gap: .5rem;
+    font-size: .8rem;
+    font-family: var(--ff-mono);
+    letter-spacing: 1px;
+    color: var(--mint);
+    background: rgba(62,180,137,.1);
+    border: 1px solid rgba(62,180,137,.2);
+    border-radius: 50px;
+    padding: .5rem 1.4rem;
+  }
+  .available-dot {
+    width: 8px; height: 8px;
+    background: var(--mint);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  /* ─── FOOTER ─────────────────────────────────────────── */
+  footer {
+    background: var(--darker);
+    text-align: center;
+    padding: 1.8rem;
+    font-size: .8rem;
+    color: rgba(255,255,255,.25);
+    font-family: var(--ff-mono);
+    letter-spacing: 1px;
+  }
+  footer span { color: var(--mint); }
+
+  /* ─── RESPONSIVE ─────────────────────────────────────── */
+  @media (max-width: 800px) {
+    nav { padding: 0 4%; }
+    .nav-links { gap: 1.2rem; }
+    .nav-links a { font-size: .75rem; }
+    .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .skills-grid { grid-template-columns: 1fr; }
+    .hero-stats { gap: 1.5rem; flex-wrap: wrap; justify-content: center; }
+  }
+  @media (max-width: 580px) {
+    .nav-links { display: none; }
+    .hero-stats { gap: 1.2rem; }
+    .contact-card { padding: 2rem 1.5rem; }
+    section { padding: 4rem 4%; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">SKM</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker-track">
+    <span class="ticker-item">Masterbatch Manufacturing</span><span class="ticker-sep">◆</span>
+    <span class="ticker-item">Pigment Production</span><span class="ticker-sep">◆</span>
+    <span class="ticker-item">Plant Operations</span><span class="ticker-sep">◆</span>
+    <span class="ticker-item">Quality Control</span><span class="ticker-sep">◆</span>
+    <span class="ticker-item">Team Leadership</span><span class="ticker-sep">◆</span>
+    <span class="ticker-item">25+ Years Experience</span><span class="ticker-sep">◆</span>
+    <span class="ticker-item">Chemical Manufacturing</span><span class="ticker-sep">◆</span>
+    <span class="ticker-item">Production Management</span><span class="ticker-sep">◆</span>
+    <!-- duplicate for seamless loop -->
+    <span class="ticker-item">Masterbatch Manufacturing</span><span class="ticker-sep">◆</span>
+    <span class="ticker-item">Pigment Production</span><span class="ticker-sep">◆</span>
+    <span class="ticker-item">Plant Operations</span><span class="ticker-sep">◆</span>
+    <span class="ticker-item">Quality Control</span><span class="ticker-sep">◆</span>
+    <span class="ticker-item">Team Leadership</span><span class="ticker-sep">◆</span>
+    <span class="ticker-item">25+ Years Experience</span><span class="ticker-sep">◆</span>
+    <span class="ticker-item">Chemical Manufacturing</span><span class="ticker-sep">◆</span>
+    <span class="ticker-item">Production Management</span><span class="ticker-sep">◆</span>
+  </div>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-badge">
+    <span class="dot"></span>
+    Available for Opportunities
+  </div>
+  <h1 class="hero-name">
+    Sunil Kumar<br><span>Medatwal</span>
+  </h1>
+  <p class="hero-title">Assistant Manager · Pigment & Masterbatch Manufacturing</p>
+  <p class="hero-tagline">25+ Years of Excellence in Chemical Manufacturing & Production Management</p>
+  <a href="#contact" class="hero-cta">
+    Get in Touch
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+  </a>
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <div class="hero-stat-num">25+</div>
+      <div class="hero-stat-label">Years Exp.</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">5</div>
+      <div class="hero-stat-label">Companies</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">100%</div>
+      <div class="hero-stat-label">Dedication</div>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-visual reveal">
+      <div class="about-card-visual">
+        <div class="initials-circle">SKM</div>
+        <div class="about-name-card">Sunil Kumar Medatwal</div>
+        <div class="about-role-card">Assistant Manager – Production</div>
+        <div class="about-pill-row">
+          <span class="about-pill">Silvassa, India</span>
+          <span class="about-pill">Since 1996</span>
+          <span class="about-pill">Manufacturing</span>
+          <span class="about-pill">Pigments</span>
+          <span class="about-pill">Masterbatch</span>
+        </div>
+      </div>
+    </div>
+    <div class="about-text reveal">
+      <div class="section-label">About Me</div>
+      <h2 class="section-title">Career <span>Overview</span></h2>
+      <div class="section-divider"></div>
+      <p>
+        With over <strong>25 years of hands-on experience</strong> in the chemical and pigment manufacturing industry, I have built a career grounded in precision, process excellence, and production efficiency. My journey spans from trainee operator to <strong>Assistant Manager</strong>, reflecting consistent growth and deep technical expertise.
+      </p>
+      <p>
+        Specializing in <strong>pigment and masterbatch production</strong>, I have overseen end-to-end plant operations, managed multi-functional production teams, and implemented quality control systems that reduced waste and improved output across all production lines.
+      </p>
+      <p>
+        My strength lies in <strong>bridging technical knowledge with operational leadership</strong> — maintaining safety standards, optimizing production schedules, and mentoring junior engineers in a demanding manufacturing environment.
+      </p>
+      <div class="about-highlight">
+        "Consistent quality is not an accident — it is the result of disciplined processes, skilled people, and relentless attention to detail."
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div style="text-align:center; margin-bottom:3.5rem;" class="reveal">
+    <div class="section-label">Career Journey</div>
+    <h2 class="section-title">Work <span>Experience</span></h2>
+    <div class="section-divider" style="margin:0 auto 0;"></div>
+  </div>
+  <div class="exp-container">
+    <div class="exp-timeline">
+
+      <!-- Card 1 -->
+      <div class="exp-card reveal">
+        <div class="exp-dot-col">
+          <div class="exp-dot">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/></svg>
+          </div>
+        </div>
+        <div class="exp-body">
+          <div class="exp-header">
+            <div class="exp-role">Assistant Manager</div>
+            <div class="exp-period">2016 – Present</div>
+          </div>
+          <div class="exp-company">Rainbow Pigments Pvt Ltd</div>
+          <p class="exp-desc">Leading full-scale production operations for pigment and masterbatch lines. Responsible for workforce management, process optimization, and ensuring product quality standards meet ISO compliance. Oversee daily plant operations, coordinate with procurement and logistics teams, and drive continuous improvement initiatives.</p>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="exp-card reveal">
+        <div class="exp-dot-col">
+          <div class="exp-dot">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
+          </div>
+        </div>
+        <div class="exp-body">
+          <div class="exp-header">
+            <div class="exp-role">Production Engineering Specialist</div>
+            <div class="exp-period">2013 – 2016</div>
+          </div>
+          <div class="exp-company">Alok Industries Ltd</div>
+          <p class="exp-desc">Managed production engineering functions across key manufacturing lines. Developed process documentation, implemented SOP improvements, and trained staff on equipment handling and safety protocols. Played a key role in capacity expansion and plant efficiency enhancement projects.</p>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="exp-card reveal">
+        <div class="exp-dot-col">
+          <div class="exp-dot">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v4M9 3v18m0 0h10a2 2 0 002-2V9M9 21H5a2 2 0 01-2-2V9m0 0h18"/></svg>
+          </div>
+        </div>
+        <div class="exp-body">
+          <div class="exp-header">
+            <div class="exp-role">Production Engineer Specialist</div>
+            <div class="exp-period">2009 – 2013</div>
+          </div>
+          <div class="exp-company">JBF Industries Ltd</div>
+          <p class="exp-desc">Executed production schedules and maintained plant equipment for uninterrupted manufacturing operations. Conducted root cause analysis for production defects and implemented corrective measures. Collaborated with quality teams for raw material testing and finished goods inspection.</p>
+        </div>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="exp-card reveal">
+        <div class="exp-dot-col">
+          <div class="exp-dot">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          </div>
+        </div>
+        <div class="exp-body">
+          <div class="exp-header">
+            <div class="exp-role">Senior Production</div>
+            <div class="exp-period">1998 – 2008</div>
+          </div>
+          <div class="exp-company">Podar Pigment Ltd</div>
+          <p class="exp-desc">Served as a Senior Production team member overseeing pigment manufacturing processes over a decade. Gained deep expertise in batch production, colour matching, dispersion techniques, and plant troubleshooting. Mentored junior operators and led shift-level production planning.</p>
+        </div>
+      </div>
+
+      <!-- Card 5 -->
+      <div class="exp-card reveal">
+        <div class="exp-dot-col">
+          <div class="exp-dot">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+          </div>
+        </div>
+        <div class="exp-body">
+          <div class="exp-header">
+            <div class="exp-role">Trainee Operator</div>
+            <div class="exp-period">1996 – 1997</div>
+          </div>
+          <div class="exp-company">JK Synthetic Ltd</div>
+          <p class="exp-desc">Started career as a Trainee Operator, gaining foundational knowledge in chemical plant operations, equipment maintenance, and production safety standards. Completed structured training in synthetic fibre and chemical process operations that laid the groundwork for a long and successful career in manufacturing.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div style="text-align:center; margin-bottom:3.5rem;" class="reveal">
+    <div class="section-label">Expertise</div>
+    <h2 class="section-title" style="color:var(--white)">Core <span>Skills</span></h2>
+    <div class="section-divider" style="margin:0 auto 0; background:linear-gradient(90deg,var(--mint),transparent);"></div>
+  </div>
+  <div class="skills-grid">
+
+    <div class="skill-card reveal">
+      <div class="skill-top"><span class="skill-name">Masterbatch Production</span><span class="skill-pct">95%</span></div>
+      <div class="skill-bar-bg"><div class="skill-bar-fill" style="--pct:95%;"></div></div>
+    </div>
+
+    <div class="skill-card reveal">
+      <div class="skill-top"><span class="skill-name">Production Management</span><span class="skill-pct">90%</span></div>
+      <div class="skill-bar-bg"><div class="skill-bar-fill" style="--pct:90%;"></div></div>
+    </div>
+
+    <div class="skill-card reveal">
+      <div class="skill-top"><span class="skill-name">Plant Operations</span><span class="skill-pct">92%</span></div>
+      <div class="skill-bar-bg"><div class="skill-bar-fill" style="--pct:92%;"></div></div>
+    </div>
+
+    <div class="skill-card reveal">
+      <div class="skill-top"><span class="skill-name">Quality Control</span><span class="skill-pct">80%</span></div>
+      <div class="skill-bar-bg"><div class="skill-bar-fill" style="--pct:80%;"></div></div>
+    </div>
+
+    <div class="skill-card reveal">
+      <div class="skill-top"><span class="skill-name">Team Leadership</span><span class="skill-pct">87%</span></div>
+      <div class="skill-bar-bg"><div class="skill-bar-fill" style="--pct:87%;"></div></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div style="text-align:center; margin-bottom:3.5rem;" class="reveal">
+    <div class="section-label">Academic Background</div>
+    <h2 class="section-title">Education &amp; <span>Qualifications</span></h2>
+    <div class="section-divider" style="margin:0 auto 0;"></div>
+  </div>
+  <div class="edu-grid">
+
+    <div class="edu-card reveal">
+      <div class="edu-icon">🎓</div>
+      <div class="edu-degree">Bachelor of Arts</div>
+      <div class="edu-detail">BA – 2nd Year<br>Foundational studies in arts and humanities</div>
+    </div>
+
+    <div class="edu-card reveal">
+      <div class="edu-icon">⚗️</div>
+      <div class="edu-degree">ITI Chemical</div>
+      <div class="edu-detail">Industrial Training Institute<br>Specialization in Chemical Technology</div>
+    </div>
+
+    <div class="edu-card reveal">
+      <div class="edu-icon">📚</div>
+      <div class="edu-degree">10th &amp; 12th</div>
+      <div class="edu-detail">Secondary &amp; Senior Secondary Education<br>Science Stream</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div style="margin-bottom:3rem;" class="reveal">
+    <div class="section-label">Let's Connect</div>
+    <h2 class="section-title" style="color:var(--white); text-align:center;">Get in <span>Touch</span></h2>
+  </div>
+  <div class="contact-card reveal">
+    <div class="contact-info-row">
+
+      <div class="contact-item">
+        <div class="contact-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <div>
+          <div class="contact-text-label">Location</div>
+          <div class="contact-text-val">Silvassa, Dadra &amp; Nagar Haveli, India</div>
+        </div>
+      </div>
+
+      <div class="contact-item">
+        <div class="contact-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/></svg>
+        </div>
+        <div>
+          <div class="contact-text-label">Current Role</div>
+          <div class="contact-text-val">Assistant Manager – Rainbow Pigments Pvt Ltd</div>
+        </div>
+      </div>
+
+      <div class="contact-item">
+        <div class="contact-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+        </div>
+        <div>
+          <div class="contact-text-label">Industry</div>
+          <div class="contact-text-val">Pigment &amp; Masterbatch Chemical Manufacturing</div>
+        </div>
+      </div>
+
+    </div>
+      <div class="contact-item">
+        <div class="contact-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        </div>
+        <div>
+          <div class="contact-text-label">Email</div>
+          <div class="contact-text-val"><a href="mailto:sunilkumarmedatwal@gmail.com" style="color:var(--mint);">sunilkumarmedatwal@gmail.com</a></div>
+        </div>
+      </div>
+
+    <div class="contact-available">
+      <span class="available-dot"></span>
+      Open to new opportunities
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  &copy; 2025 <span>Sunil Kumar Medatwal</span> · Crafted with precision &amp; purpose
+</footer>
+
+<!-- SCROLL REVEAL + SKILL BAR TRIGGER (CSS-only fallback via IntersectionObserver) -->
+<script>
+  // Reveal on scroll
+  const revealEls = document.querySelectorAll('.reveal');
+  const revealObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); revealObs.unobserve(e.target); } });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => revealObs.observe(el));
+
+  // Skill bar animation trigger
+  const bars = document.querySelectorAll('.skill-bar-fill');
+  const barObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('animate'); barObs.unobserve(e.target); } });
+  }, { threshold: 0.5 });
+  bars.forEach(b => barObs.observe(b));
+</script>
+
+</body>
+</html>
